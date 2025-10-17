@@ -1,0 +1,74 @@
+### Healthcheck
+GET http://localhost:3000/health
+
+###
+# ---------- AIR QUALITY ----------
+
+POST http://localhost:3000/api/air-quality
+Content-Type: application/json
+
+{
+  "stationId": "SAVEKYIV_001",
+  "city": "Kyiv",
+  "location": { "type": "Point", "coordinates": [30.5234, 50.4501] },
+  "timestamp": "2025-01-15T10:30:00Z",
+  "pollutants": { "pm25": 28.1, "pm10": 35.2, "no2": 18.4 },
+  "weather": { "temperature": 12.3, "humidity": 65 },
+  "source": "manual"
+}
+
+
+GET http://localhost:3000/api/air-quality?city=Kyiv&from=2025-01-01&to=2025-12-31&limit=5
+
+
+GET http://localhost:3000/api/air-quality/{{air_id}}
+
+
+PUT http://localhost:3000/api/air-quality/{{air_id}}
+Content-Type: application/json
+
+{
+  "weather": { "temperature": 13.0, "humidity": 60 }
+}
+
+
+DELETE http://localhost:3000/api/air-quality/{{air_id}}
+
+
+# ---------- WATER QUALITY ----------
+
+POST http://localhost:3000/api/water-quality
+Content-Type: application/json
+
+{
+  "stationId": "WATER_01",
+  "body": "Dnipro River",
+  "city": "Kyiv",
+  "location": { "type": "Point", "coordinates": [30.5234, 50.4501] },
+  "timestamp": "2025-01-15T11:00:00Z",
+  "metrics": {
+    "ph": 7.2,
+    "dissolvedOxygen": 8.1,
+    "turbidity": 2.5,
+    "nitrates": 1.1,
+    "heavyMetals": { "lead": 0.02, "arsenic": 0.01, "mercury": 0.002 }
+  },
+  "source": "manual"
+}
+
+
+GET http://localhost:3000/api/water-quality?body=Dnipro&limit=5
+
+
+GET http://localhost:3000/api/water-quality/{{water_id}}
+
+
+PUT http://localhost:3000/api/water-quality/{{water_id}}
+Content-Type: application/json
+
+{
+  "metrics": { "ph": 7.1 }
+}
+
+
+DELETE http://localhost:3000/api/water-quality/{{water_id}}
